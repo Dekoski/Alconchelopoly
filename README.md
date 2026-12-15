@@ -73,6 +73,9 @@ Todo el contenido vive en **`js/data.js`** y está pensado para editarse a mano:
 - `CARTAS_SUERTE` / `CARTAS_CAJA`: 14 cartas de cada mazo.
 - `FICHAS`: los 8 jugadores (burro, tractor, cabra, bota, botijo, gallo,
   sombrero y bici).
+- `VECINOS`: vecinos del pueblo con nombre propio (Ángel, Juancar, …), cada
+  uno con su ficha recomendada y su rol; son los nombres que vienen por
+  defecto en la pantalla de configuración de la partida.
 - `HISTORIA_PUEBLO`: textos con guiños a la historia y tradiciones del pueblo.
 - `MONEY_START`, `SALARIO`, `DENOMINACIONES`: economía del juego.
 

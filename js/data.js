@@ -29,6 +29,19 @@ const FICHAS = [
 ];
 
 /* ---------------------------------------------------------------------
+   VECINOS (jugadores con nombre propio del pueblo)
+   ficha: id de FICHAS recomendado para cada vecino
+   ------------------------------------------------------------------- */
+const VECINOS = [
+  { nombre: 'Ángel',        rol: 'el del Bar del Pueblo',   ficha: 'botijo' },
+  { nombre: 'Juancar',      rol: 'el alcalde',              ficha: 'sombrero' },
+  { nombre: 'Jose Antonio', rol: 'El Labordeta',            ficha: 'gallo' },
+  { nombre: 'Pili',         rol: 'la de la papelería',      ficha: 'cabra' },
+  { nombre: 'Chus',         rol: 'el marido de Pili',       ficha: 'tractor' },
+  { nombre: 'Mayes',        rol: 'la hermana del alcalde',  ficha: 'bici' },
+];
+
+/* ---------------------------------------------------------------------
    COLORES DE GRUPO (como en el Monopoli original)
    ------------------------------------------------------------------- */
 const COLORES = {
@@ -56,15 +69,15 @@ const TABLERO = [
   { pos: 1,  type: 'propiedad', nombre: 'Camino del Regatal',        group: 'marron',  price: 60,  house: 50,  desc: 'Camino junto a las tierras de regadío. Lo primero que pisa quien llega al pueblo.' },
   { pos: 2,  type: 'caja',     nombre: 'Caja de la Comunidad',       desc: 'Toma una carta de la Caja de la Comunidad.' },
   { pos: 3,  type: 'propiedad', nombre: 'Camino de la Vega',         group: 'marron',  price: 60,  house: 50,  desc: 'Entre huertos y chopos, el camino más tranquilo del pueblo.' },
-  { pos: 4,  type: 'impuesto', nombre: 'Impuesto de Basuras',        amount: 200, desc: 'Paga 200€ al ayuntamiento (o a la caja de la peña, que siempre está a tiempo).' },
+  { pos: 4,  type: 'impuesto', nombre: 'Impuesto de Basuras',        amount: 200, desc: 'Paga 200€ al ayuntamiento de Juancar, el alcalde (o a la caja de la peña, que siempre está a tiempo).' },
   { pos: 5,  type: 'pena',     nombre: 'Peña Los Buitres',           group: 'pena', price: 200, desc: 'La peña más veterana: ahí se cocinan las migas y se discute de todo con buena música.' },
   { pos: 6,  type: 'propiedad', nombre: 'Calle de Abajo',            group: 'celeste', price: 100, house: 50,  desc: 'Las primeras casas del pueblo, donde casi todos los vecinos tienen su banco.' },
   { pos: 7,  type: 'suerte',   nombre: 'Suerte',                     desc: 'Pide un consejo a la suerte del campo.' },
   { pos: 8,  type: 'propiedad', nombre: 'Calle de Arriba',           group: 'celeste', price: 100, house: 50,  desc: 'Desde aquí se ven las pajas del camposanto y medio Moncayo.' },
   { pos: 9,  type: 'propiedad', nombre: 'Calle Nueva',               group: 'celeste', price: 120, house: 50,  desc: 'La calle que creció cuando el pueblo dejó de caber en sí mismo.' },
-  { pos: 10, type: 'carcel',   nombre: 'Cárcel — Solo visita',       desc: 'De visita en el rincón de pensar del Bar. Nadie te echa una caña desde aquí… todavía.' },
+  { pos: 10, type: 'carcel',   nombre: 'Cárcel — Solo visita',       desc: 'De visita en el rincón de pensar del Bar. Tomás, el policía del pueblo, te vigila para que nadie te eche una caña desde aquí… todavía.' },
   { pos: 11, type: 'propiedad', nombre: 'Calle Real',                group: 'rosa',   price: 140, house: 100, desc: 'La calle de las casas señoras, con escudo de piedra en la fachada.' },
-  { pos: 12, type: 'servicio', nombre: 'El Bar del Pueblo',          group: 'servicio', price: 150, desc: 'El bar del pueblo: caña, refresco y tertulia infinita. El rentista vive de lo que se gasta en la barra.' },
+  { pos: 12, type: 'servicio', nombre: 'El Bar del Pueblo',          group: 'servicio', price: 150, desc: 'El bar de Ángel: caña, refresco y tertulia infinita. El rentista vive de lo que se gasta en la barra.' },
   { pos: 13, type: 'propiedad', nombre: 'Calleja de San Blas',       group: 'rosa',   price: 140, house: 100, desc: 'El 3 de febrero, hoguera en la plaza mayor y gira ritual alrededor del fuego con aceite bendecido.' },
   { pos: 14, type: 'propiedad', nombre: 'Calle de la Fuente',        group: 'rosa',   price: 160, house: 100, desc: 'Junto a la fuente beben los ganados al amanecer. Las piedras aún llevan la huella de las manos.' },
   { pos: 15, type: 'pena',     nombre: 'Peña El puto cerrojo',       group: 'pena', price: 200, desc: 'Su nombre lo dice todo: cuando cierran el cerrojo, la fiesta no tiene hora de fin.' },
@@ -72,7 +85,7 @@ const TABLERO = [
   { pos: 17, type: 'caja',     nombre: 'Caja de la Comunidad',       desc: 'Toma una carta de la Caja de la Comunidad.' },
   { pos: 18, type: 'propiedad', nombre: 'Calle de San Pascual',      group: 'naranja', price: 180, house: 100, desc: 'El santo del pueblo fue pastor aquí: el 17 de mayo, procesión y beso a su reliquia.' },
   { pos: 19, type: 'propiedad', nombre: 'Plaza Mayor',               group: 'naranja', price: 200, house: 100, desc: 'Aquí se monta la carpa de la feria, se baila y se sirve el vino de la tierra.' },
-  { pos: 20, type: 'visita',   nombre: 'Descanso en la Era',         desc: 'Estacionamiento gratis: date un respiro en la era, contemplan el cielo y no pagas nada.' },
+  { pos: 20, type: 'visita',   nombre: 'Descanso en la Era',         desc: 'Estacionamiento gratis: date un respiro en la era, contemplas el cielo y no pagas nada.' },
   { pos: 21, type: 'propiedad', nombre: 'Calle de Poniente',         group: 'rojo',   price: 220, house: 150, desc: 'Al atardecer, el sol se pone de cara y toda la calle huele a ceniza de leña.' },
   { pos: 22, type: 'suerte',   nombre: 'Suerte',                     desc: 'Pide un consejo a la suerte del campo.' },
   { pos: 23, type: 'propiedad', nombre: 'Camino de la Ermita',       group: 'rojo',   price: 220, house: 150, desc: 'Sube a la ermita del pueblo. En romería, las campanas repican solas.' },
@@ -82,7 +95,7 @@ const TABLERO = [
   { pos: 27, type: 'propiedad', nombre: 'Camino del Molino',         group: 'amarillo', price: 260, house: 150, desc: 'Junto al viejo molino del arroyo, donde la piedra aún recuerda el grano.' },
   { pos: 28, type: 'servicio', nombre: 'La Tienda de Ana y Luis Miguel', group: 'servicio', price: 150, desc: 'La tienda del pueblo: de la llave del gas al pan de cada día. Ana y Luis Miguel lo saben todo de todos.' },
   { pos: 29, type: 'propiedad', nombre: 'Calle de los Tilos',        group: 'amarillo', price: 280, house: 150, desc: 'Bajo los tilos se sientan los mayores a contar chistes que ya conoces.' },
-  { pos: 30, type: 'ir_a_carcel', nombre: 'Ir a la Cárcel',          desc: '¡Te pillo la Guardia Civil! Directo a la Cárcel… o al rincón de pensar del Bar.' },
+  { pos: 30, type: 'ir_a_carcel', nombre: 'Ir a la Cárcel',          desc: '¡Tomás, el policía del pueblo, te ha pillado! Directo a la Cárcel… o al rincón de pensar del Bar.' },
   { pos: 31, type: 'propiedad', nombre: 'Calle de Mediodía',         group: 'verde',  price: 300, house: 200, desc: 'Siempre da el sol. En verano, las persianas cerradas y la siesta infinita.' },
   { pos: 32, type: 'propiedad', nombre: 'Calle de la Iglesia',       group: 'verde',  price: 300, house: 200, desc: 'Frente a la iglesia del pueblo, el reloj marca la hora de misa y de zafada.' },
   { pos: 33, type: 'caja',     nombre: 'Caja de la Comunidad',       desc: 'Toma una carta de la Caja de la Comunidad.' },
@@ -105,8 +118,8 @@ const CARTAS_SUERTE = [
   { type: 'avanzar_a',  pos: 12, texto: 'Te invitan a las migas en la Peña Los Buitres. Ve al Bar del Pueblo.' },
   { type: 'avanzar_a',  pos: 28, texto: 'Ana y Luis Miguel te esperan con la cuenta pendiente. Ve a su Tienda.' },
   { type: 'cobro',      amount: 100, texto: 'Has ganado el campeonato de cartas de la Peña El Navajuelo. Cobra 100€.' },
-  { type: 'pago',       amount: 50,  texto: 'Multas por dejar los coches en la era durante la trilla. Paga 50€.' },
-  { type: 'ir_carcel',  texto: '¡Te pillaron jugando a las cartas en el Bar! Ve a la Cárcel. No pasa nada, es solo el rincón de pensar.' },
+  { type: 'pago',       amount: 50,  texto: 'Tomás te ha puesto una multa por dejar los coches en la era durante la trilla. Paga 50€.' },
+  { type: 'ir_carcel',  texto: '¡Tomás te pilló jugando a las cartas en el Bar de Ángel! Ve a la Cárcel. No pasa nada, es solo el rincón de pensar.' },
   { type: 'sal_carcel', texto: 'Sale de la cárcel gratis: la peña ha hablado por ti. Consérvala hasta que la necesites.' },
   { type: 'reparacion', texto: 'Reparación de la ermita tras la romería: paga 25€ por cada casa y 100€ por cada hotel.' },
   { type: 'pago',       amount: 15,  texto: 'Propina al camarero del Bar por la tertulia infinita. Paga 15€.' },
@@ -121,9 +134,9 @@ const CARTAS_CAJA = [
   { type: 'avanzar_a',  pos: 0,  texto: 'Boda en el pueblo: vas a la fiesta de todas. Ve a la Salida y cobra 200€.' },
   { type: 'recorrer',   amount: 10, texto: 'Cada vecino te paga 10€ para la comida de la peña. Cobra 10€ por cada jugador.' },
   { type: 'cobro',      amount: 50,  texto: 'Has vendido el cordero de la matanza. Cobra 50€.' },
-  { type: 'ir_carcel',  texto: 'Te saltaste el turno de la romería. ¡El pueblo te señala! Ve a la Cárcel.' },
+  { type: 'ir_carcel',  texto: 'Te saltaste el turno de la romería. ¡Tomás, el policía, te ha pillado! Ve a la Cárcel.' },
   { type: 'sal_carcel', texto: 'Sale de la cárcel gratis: la peña ha puesto buena palabra. Consérvala.' },
-  { type: 'pago',       amount: 50,  texto: 'Multa del ayuntamiento por dejar la era sucia después de la trilla. Paga 50€.' },
+  { type: 'pago',       amount: 50,  texto: 'Multa del ayuntamiento de Juancar por dejar la era sucia después de la trilla. Paga 50€.' },
   { type: 'pago',       amount: 50,  texto: 'El doctor ha venido a casa por las migas indigestas. Paga 50€.' },
   { type: 'cobro',      amount: 25,  texto: 'Tu vaca se perdió… y resultó que estaba en la casa de la peña. Cobra 25€.' },
   { type: 'pago',       amount: 10,  texto: 'Devuelves el libro de la Peña La Casica con retraso. Paga 10€.' },

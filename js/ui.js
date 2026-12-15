@@ -692,14 +692,18 @@
     const root = $('#setup');
     root.classList.remove('oculto');
     let n = 4;
-    const nombresPorDefecto = ['El del Bar', 'La de la Tienda', 'El de la Peña', 'El del Campo', 'La del Carril', 'El del Tractor'];
+    // Nombres por defecto: los vecinos del pueblo (data.js), cada uno con
+    // su ficha recomendada y su rol como pista al pasar el ratón.
+    const nombresPorDefecto = VECINOS.map((v) => v.nombre);
 
     function fila(i) {
+      const v = VECINOS[i];
+      const fichaVecino = v && FICHAS.some((f) => f.id === v.ficha) ? v.ficha : null;
       return `<div class="setup-jugador" data-i="${i}">
         <span class="setup-color" style="background:${COLORES_JUGADOR[i % COLORES_JUGADOR.length]}"></span>
-        <input type="text" class="setup-nombre" maxlength="18" value="${nombresPorDefecto[i] || 'Jugador ' + (i + 1)}" />
+        <input type="text" class="setup-nombre" maxlength="18" value="${nombresPorDefecto[i] || 'Jugador ' + (i + 1)}"${v ? ` title="${v.rol}"` : ''} />
         <select class="setup-ficha">${FICHAS.map((f, k) =>
-          `<option value="${f.id}" ${k === i % FICHAS.length ? 'selected' : ''}>${f.icono} ${f.nombre}</option>`).join('')}</select>
+          `<option value="${f.id}" ${fichaVecino ? (f.id === fichaVecino ? 'selected' : '') : (k === i % FICHAS.length ? 'selected' : '')}>${f.icono} ${f.nombre}</option>`).join('')}</select>
         <label class="setup-ia"><input type="checkbox" class="setup-check-ia" ${i > 0 ? 'checked' : ''} /> 🤖 IA</label>
       </div>`;
     }
@@ -782,7 +786,7 @@
         <p>🍺🏪 El <b>Bar del Pueblo</b> y la <b>Tienda de Ana y Luis Miguel</b> cobran según lo que caiga en los dados.</p>
         <p>📜 Si te falta dinero puedes <b>hipotecar</b> (mitad del precio) y levantarla después con un 10% de interés. El motor vende casas e hipoteca solo si no puedes pagar… si tampoco basta, <b>quiebras</b>.</p>
         <p>🚔 <b>Ir a la Cárcel</b> (el rincón de pensar del Bar): sales tirando dobles, pagando 50€ o con la carta. Tres dobles seguidos y te marchan.</p>
-        <p>🌾 La zona más cara son <b>las Eras</b>… y especially la <b>Era de los Saez</b> (400€). quien la tenga que pagar, que pague.</p>
+        <p>🌾 La zona más cara son <b>las Eras</b>… y especialmente la <b>Era de los Saez</b> (400€). Quien la tenga que pagar, que pague.</p>
         <p>🏆 Gana el último que quede en pie, con el pueblo entero (y la tienda) para él.</p>
       </div>
       <div class="modal-btns"><button class="btn" onclick="document.querySelector('#modal-root').classList.add('oculto')">Cerrar</button></div>
