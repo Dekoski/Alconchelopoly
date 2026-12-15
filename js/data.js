@@ -65,12 +65,12 @@ const TABLERO = [
   { pos: 10, type: 'carcel',   nombre: 'Cárcel — Solo visita',       desc: 'De visita en el rincón de pensar del Bar. Nadie te echa una caña desde aquí… todavía.' },
   { pos: 11, type: 'propiedad', nombre: 'Calle Real',                group: 'rosa',   price: 140, house: 100, desc: 'La calle de las casas señoras, con escudo de piedra en la fachada.' },
   { pos: 12, type: 'servicio', nombre: 'El Bar del Pueblo',          group: 'servicio', price: 150, desc: 'El bar del pueblo: caña, refresco y tertulia infinita. El rentista vive de lo que se gasta en la barra.' },
-  { pos: 13, type: 'propiedad', nombre: 'Calleja de San Antón',      group: 'rosa',   price: 140, house: 100, desc: 'En su honor se bendicen los animales el 17 de enero, con su pizca de humo y romero.' },
+  { pos: 13, type: 'propiedad', nombre: 'Calleja de San Blas',       group: 'rosa',   price: 140, house: 100, desc: 'El 3 de febrero, hoguera en la plaza mayor y gira ritual alrededor del fuego con aceite bendecido.' },
   { pos: 14, type: 'propiedad', nombre: 'Calle de la Fuente',        group: 'rosa',   price: 160, house: 100, desc: 'Junto a la fuente beben los ganados al amanecer. Las piedras aún llevan la huella de las manos.' },
   { pos: 15, type: 'pena',     nombre: 'Peña El puto cerrojo',       group: 'pena', price: 200, desc: 'Su nombre lo dice todo: cuando cierran el cerrojo, la fiesta no tiene hora de fin.' },
   { pos: 16, type: 'propiedad', nombre: 'Calle Mayor',               group: 'naranja', price: 180, house: 100, desc: 'El corazón del pueblo: por aquí pasan todas las fiestas y todas las procesiones.' },
   { pos: 17, type: 'caja',     nombre: 'Caja de la Comunidad',       desc: 'Toma una carta de la Caja de la Comunidad.' },
-  { pos: 18, type: 'propiedad', nombre: 'Calleja de San Isidro',     group: 'naranja', price: 180, house: 100, desc: 'El patrón de los labradores: su día es fiesta y bendición de los sembrados.' },
+  { pos: 18, type: 'propiedad', nombre: 'Calle de San Pascual',      group: 'naranja', price: 180, house: 100, desc: 'El santo del pueblo fue pastor aquí: el 17 de mayo, procesión y beso a su reliquia.' },
   { pos: 19, type: 'propiedad', nombre: 'Plaza Mayor',               group: 'naranja', price: 200, house: 100, desc: 'Aquí se monta la carpa de la feria, se baila y se sirve el vino de la tierra.' },
   { pos: 20, type: 'visita',   nombre: 'Descanso en la Era',         desc: 'Estacionamiento gratis: date un respiro en la era, contemplan el cielo y no pagas nada.' },
   { pos: 21, type: 'propiedad', nombre: 'Calle de Poniente',         group: 'rojo',   price: 220, house: 150, desc: 'Al atardecer, el sol se pone de cara y toda la calle huele a ceniza de leña.' },
@@ -137,9 +137,13 @@ const CARTAS_CAJA = [
    TEXTOS DE AYUDA / HISTORIA DEL PUEBLO (guiños)
    ------------------------------------------------------------------- */
 const HISTORIA_PUEBLO = [
-  'Alconchel de Ariza es un municipio de la provincia de Zaragoza, en plena tierra de campo, viñas y ganadería, junto al arroyo que le da nombre.',
-  'Su vida ha girado durante generaciones en torno al trabajo del campo: la cereal, la viña, el olivo y los ganados que subían y bajan las cañadas.',
-  'La matanza del cerdo, las migas, el trillo en la era y las fiestas de San Antón y San Isidro marcan el calendario del pueblo.',
-  'Hoy la peña es el corazón social: en Las Buitres, El puto cerrojo, El Navajuelo o La Casica se cocina, se come, se ríe y se cuida el nombre del pueblo.',
-  'Entre calles, callejas, eras y caminos, el pueblo sigue siendo ese lugar donde todo el mundo se conoce… y donde el Bar del Pueblo nunca cierra del todo.',
+  'Alconchel de Ariza es un municipio de la provincia de Zaragoza, en plena tierra de cereal, romero y ganadería, junto a la sierra de Solorio y al arroyo de la Sima.',
+  'Su nombre es más viejo que el pueblo: del árabe al-conchel, del latín concilium, reunión o asamblea — el lugar donde los vecinos se juntaban a resolver sus asuntos. De aquel origen musulmán quedan los barrios de la Morería y el Arrabal, de calles estrechas y sinuosas.',
+  'Desde el fuero de 1131 de Alfonso el Batallador hasta entrar en el Marquesado de Ariza en 1381, el pueblo ha mirado siempre a Calatayud y al río Jalón. Y en la Guerra de la Independencia, los franceses quemaron la ermita de San Pascual: la imagen se salvó porque los vecinos la llevaron al pueblo.',
+  'Dato de orgullo: San Pascual Bailón, el santo del pueblo, fue pastor en Alconchel entre 1546 y 1558 y aquí aprendió a leer y escribir. Su ermita sigue vigilando el camino, a tres kilómetros hacia Cabolafuente.',
+  'La matanza del cerdo, las migas, el trillo en la era y las fiestas principales de San Blas y San Pascual marcan el calendario del pueblo: el 3 de febrero, hoguera en la plaza mayor y gira ritual alrededor del fuego; el 17 de mayo, procesión y beso a la reliquia de San Pascual Bailón.',
+  'En verano llegan las fiestas de San Roque, del 13 al 16 de agosto: chupinazo, jotas, baile del Farolillo y merienda popular el día grande. Es cuando más gente vuelve al pueblo —los que emigraron a Zaragoza, Madrid o Barcelona— y la población se multiplica hasta las 300-400 personas.',
+  'El pueblo también conoce las riadas: la del 23 de agosto de 2003 se llevó la piscina, 400 corderos, 200 ovejas y unas 50 terneras, e inundó las casas. Pero aquí todo se recompone.',
+  'Hoy la peña es el corazón social: en Las Buitres, El puto cerrojo, El Navajuelo o La Casica se cocina, se come, se ríe y se cuida el nombre del pueblo; se estrenan en San Roque y cada cuatro años cambia el relevo.',
+  'Entre calles, callejas, eras y caminos —y de paso el puente del AVE, el Camino del Cid, la biblioteca y el frontón—, el pueblo sigue siendo ese lugar donde todo el mundo se conoce… y donde el Bar del Pueblo nunca cierra del todo.',
 ];
