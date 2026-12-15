@@ -1,0 +1,56 @@
+{
+  "name": "alconchelopoly",
+  "productName": "Alconchelopoly",
+  "version": "1.0.0",
+  "description": "El juego de mesa de Alconchel de Ariza (Zaragoza): calles, peñas, el Bar y la Tienda de Ana y Luis Miguel.",
+  "main": "electron/main.js",
+  "author": "Alconchelopoly <contacto@ejemplo.org>",
+  "license": "MIT",
+  "homepage": "https://example.org/alconchelopoly",
+  "scripts": {
+    "start": "electron .",
+    "test": "node tests/engine.test.js",
+    "test:ui": "node tests/ui.smoke.js",
+    "test:all": "node tests/engine.test.js && node tests/ui.smoke.js",
+    "dist": "electron-builder --linux --win",
+    "dist:linux": "electron-builder --linux",
+    "dist:win": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "jsdom": "^31.3.0"
+  },
+  "build": {
+    "appId": "es.alconchel.alconchelopoly",
+    "productName": "Alconchelopoly",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "css/**",
+      "js/**",
+      "electron/**",
+      "assets/**"
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Game",
+      "icon": "assets/icon.png"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "allowToChangeInstallationDirectory": false
+    }
+  }
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alconchelopoly — el Monopoli de Alconchel de Ariza</title>
+  <link rel="icon" href="assets/icon.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-icon">🌾</span>
+      <div>
+        <div id="brand-title">ALCONCHELOPOLY</div>
+        <div id="brand-sub">Alconchel de Ariza · Zaragoza</div>
+      </div>
+    </div>
+    <div id="topbar-btns">
+      <button class="btn ghost" id="btn-historia">📖 Historia</button>
+      <button class="btn ghost" id="btn-ayuda">❓ Ayuda</button>
+      <button class="btn ghost" id="btn-nueva">🔄 Nueva partida</button>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="board-zone">
+      <div id="board"></div>
+    </section>
+
+    <aside id="sidebar">
+      <div id="turno-info">—</div>
+
+      <div id="dados-zone">
+        <div class="dado" id="dado1">?</div>
+        <div class="dado" id="dado2">?</div>
+        <button class="btn big" id="btn-tirar" disabled>🎲 Tirar dados</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-titulo">👥 Jugadores</div>
+        <div id="jugadores"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-titulo">🚜 Gestión</div>
+        <div id="gestion"><div class="gestion-vacia">Empieza la partida para gestionar tus propiedades.</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-titulo">📜 Crónica del pueblo</div>
+        <div id="log"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="modal-root" class="oculto"></div>
+  <div id="setup" class="oculto"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
