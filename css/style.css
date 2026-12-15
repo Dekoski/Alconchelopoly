@@ -92,8 +92,10 @@ body {
 }
 
 #board {
-  width: min(92vmin, 800px);
+  width: min(94vmin, 1000px, calc(100vh - 100px));
   aspect-ratio: 1 / 1;
+  /* contenedor: todo lo de dentro escala con el tablero (cqw), no con la ventana */
+  container-type: inline-size;
   display: grid;
   grid-template-columns: repeat(11, 1fr);
   grid-template-rows: repeat(11, 1fr);
@@ -143,18 +145,18 @@ body {
 .lado-izq .casilla-inner { padding-right: 24%; }
 .lado-der .casilla-inner { padding-left: 24%; }
 
-.icono { font-size: clamp(11px, 2.1vmin, 19px); line-height: 1; }
+.icono { font-size: clamp(13px, 2.7cqw, 24px); line-height: 1; }
 .nombre {
-  font-size: clamp(7px, 1.25vmin, 11px);
+  font-size: clamp(9px, 1.7cqw, 15px);
   font-weight: 700;
   line-height: 1.12;
   hyphens: auto;
 }
-.precio { font-size: clamp(7px, 1.2vmin, 10.5px); color: #6b573a; font-weight: 600; }
+.precio { font-size: clamp(8px, 1.45cqw, 13px); color: #6b573a; font-weight: 600; }
 
 .esq .casilla-inner { padding: 6%; }
-.esq .nombre { font-size: clamp(8px, 1.5vmin, 12px); }
-.esq .icono { font-size: clamp(16px, 3.4vmin, 30px); }
+.esq .nombre { font-size: clamp(10px, 1.8cqw, 15px); }
+.esq .icono { font-size: clamp(16px, 3.6cqw, 30px); }
 
 /* marcas de dueño / casas / fichas */
 .marcas {
@@ -172,15 +174,15 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 13px; height: 13px;
+  width: clamp(12px, 2.2cqw, 19px); height: clamp(12px, 2.2cqw, 19px);
   border-radius: 50%;
   color: #fff;
-  font-size: 8px;
+  font-size: clamp(8px, 1.3cqw, 12px);
   font-weight: 800;
   border: 1px solid rgba(255,255,255,.7);
 }
-.hipo { font-size: 10px; }
-.casa-icono { font-size: clamp(8px, 1.4vmin, 12px); }
+.hipo { font-size: clamp(10px, 1.75cqw, 16px); }
+.casa-icono { font-size: clamp(9px, 1.6cqw, 14px); }
 .fichas {
   position: absolute;
   top: 2px;
@@ -190,7 +192,7 @@ body {
   pointer-events: none;
 }
 .ficha {
-  font-size: clamp(10px, 1.9vmin, 16px);
+  font-size: clamp(12px, 2.4cqw, 20px);
   filter: drop-shadow(0 1px 1px rgba(0,0,0,.4));
 }
 .lado-abajo .fichas { top: auto; bottom: 2px; right: 2px; }
@@ -214,20 +216,20 @@ body {
   border: 2px dashed #b9a271;
 }
 
-#centro-logo { font-size: clamp(30px, 7vmin, 60px); }
+#centro-logo { font-size: clamp(36px, 9cqw, 75px); }
 #centro-titulo {
-  font-size: clamp(16px, 3.6vmin, 32px);
+  font-size: clamp(20px, 4.6cqw, 40px);
   font-weight: 900;
   letter-spacing: 4px;
   color: var(--verde-osc);
   text-shadow: 1px 1px 0 #fff;
 }
-#centro-sub { font-size: clamp(9px, 1.7vmin, 14px); color: #7a6544; letter-spacing: 1px; }
-#centro-mensaje { position: absolute; bottom: 8px; font-size: clamp(18px, 4vmin, 34px); }
+#centro-sub { font-size: clamp(11px, 2.2cqw, 18px); color: #7a6544; letter-spacing: 1px; }
+#centro-mensaje { position: absolute; bottom: 8px; font-size: clamp(22px, 5.2cqw, 42px); }
 
 #centro-mazo-s, #centro-mazo-c {
   position: absolute;
-  font-size: clamp(20px, 4.5vmin, 40px);
+  font-size: clamp(25px, 5.8cqw, 50px);
   opacity: .9;
 }
 #centro-mazo-s { top: 10%; left: 12%; transform: rotate(-14deg); }
@@ -320,11 +322,11 @@ body {
 }
 .jugador.turno { background: #fff3c9; box-shadow: 0 0 0 2px #ffd54a inset; }
 .jugador.fuera { opacity: .45; filter: grayscale(.7); }
-.j-ficha { font-size: 20px; }
-.j-nombre { font-weight: 800; font-size: 14px; }
-.j-dinero { margin-left: auto; font-weight: 800; color: var(--verde-osc); font-size: 14px; }
-.j-props { font-size: 12px; }
-.j-estado { width: 100%; font-size: 11px; color: #7a6544; }
+.j-ficha { font-size: 26px; }
+.j-nombre { font-weight: 800; font-size: 15px; }
+.j-dinero { margin-left: auto; font-weight: 800; color: var(--verde-osc); font-size: 15px; }
+.j-props { font-size: 13px; }
+.j-estado { width: 100%; font-size: 12px; color: #7a6544; }
 
 /* gestión */
 #gestion { padding: 8px; display: flex; flex-direction: column; gap: 5px; max-height: 240px; overflow-y: auto; }
@@ -544,5 +546,5 @@ body {
   #layout { flex-direction: column; align-items: center; }
   #board-zone { width: 100%; }
   #sidebar { width: 100%; max-width: 720px; }
-  #board { width: min(94vw, 640px); }
+  #board { width: min(96vw, 760px); }
 }
